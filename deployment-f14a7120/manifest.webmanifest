@@ -1,0 +1,11 @@
+{
+  "name": "罪城字幕",
+  "short_name": "罪城字幕",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#15111d",
+  "theme_color": "#15111d",
+  "icons": [{"src":"icon.png","type":"image/png","sizes":"180x180"}]
+}

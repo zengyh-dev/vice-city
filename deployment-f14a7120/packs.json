@@ -1,0 +1,154 @@
+{
+  "base": {
+    "url": "https://github.com/cuicui-V5/gtavi-radio-zh-android/releases/download/packs-v1.0.0/base_packs.zip",
+    "size": 147961270,
+    "stride": 36990318,
+    "parts": [
+      "dbc5ac0082fc80c743de416c8d596a3fb08452ad78b7b51724f3e79a0b7da72d",
+      "715a0b498b26144b6d1e4db904612556026b195316df3544688f14e475bb8bd0",
+      "db79818b6b370ac4bc125456ce38025a504a68966ea437bf38a01a8b4eaf23c2",
+      "edfb756baf85f4ea8adc980876265bd4b5d74eef2b33d69a6ea4a6ffff98ced9"
+    ],
+    "files": {
+      "radio/fp_index.bin": {
+        "offset": 48,
+        "size": 40587256,
+        "compressed": 29856564,
+        "method": 8
+      },
+      "radio/manifest.json": {
+        "offset": 29856661,
+        "size": 275,
+        "compressed": 181,
+        "method": 8
+      },
+      "radio/subtitles.sqlite": {
+        "offset": 29856894,
+        "size": 5447680,
+        "compressed": 2516374,
+        "method": 8
+      },
+      "music/fp_index.bin": {
+        "offset": 32373316,
+        "size": 59685952,
+        "compressed": 45866498,
+        "method": 8
+      },
+      "music/manifest.json": {
+        "offset": 78239863,
+        "size": 314,
+        "compressed": 239,
+        "method": 8
+      },
+      "music/subtitles.sqlite": {
+        "offset": 78240154,
+        "size": 3829760,
+        "compressed": 1735156,
+        "method": 8
+      },
+      "npc/fp_index.bin": {
+        "offset": 79975356,
+        "size": 75944460,
+        "compressed": 61061802,
+        "method": 8
+      },
+      "npc/manifest.json": {
+        "offset": 141037205,
+        "size": 327,
+        "compressed": 216,
+        "method": 8
+      },
+      "npc/subtitles.sqlite": {
+        "offset": 141037471,
+        "size": 17080320,
+        "compressed": 6923192,
+        "method": 8
+      }
+    },
+    "expanded": 202576344
+  },
+  "police": {
+    "url": "https://github.com/cuicui-V5/gtavi-radio-zh-android/releases/download/packs-v1.0.0/police_pack.zip",
+    "size": 2011477971,
+    "stride": 62858687,
+    "parts": [
+      "6bc3aabe1abf1405be59a24c2dd55cb7f27547b29b46439ddb2f3f7653366b4e",
+      "a25eca25e6e708d59adaf19e2c962eab17c527410925f231c3d6e23dbcc43605",
+      "2a49cb1a570620fcd14c5deb5a981accfe5645483382f9833a695529ae9fc0af",
+      "d76c53811b2ede40f7185c69523e924fe21abf3e50ba6251c896c967a47b9f1d",
+      "3ab0e6ca52afc74a28a6e86826606c79bfd57ec911692c17e1e5c2161af1a797",
+      "04b51403fe84e6742228ba7337a79377d1149c8005f43ad513e41f20ba3ec24a",
+      "05b8715c7199e8e1f821ae8bf3c1e4cabd394e36103cec6c0d33dbcb9adc968e",
+      "0b2c59724dad82e86bef0959e04154e5b22706e1730162f8add8ddba40b9ddab",
+      "ae2716caff331b8fd80d0680a996aff95d51509c5a2015ea6be99d2bd9e9da39",
+      "07539c8aa54e7a0d67b78408e57ba6ebef41725a02501aa57a1475497f3e8c01",
+      "b561fb1b11dff4260badf7cd24b87950a2344399afdbf7d4f61915b11adddab2",
+      "f5abca37c7afc4945fafc7ca060ee88f1915d0c710405a68db1063da642dc99c",
+      "e1fc74c9868b27b851aef0e40edf98b69db1495bcc0e44d5e8565fc64e8c7a66",
+      "1c66e03af56580548111e3e8adb98ffc1d3025398f5e2c69348bf54a2351a346",
+      "c02534097d2e8143e3f78e2c4179ffa702f13ba76e62651d3cd67e5d703df57d",
+      "52f43917fa0946fbf095411ae964ecd26da156685c5caa54d6207b95a457b37a",
+      "f01b12fa2ab68d9e2b19f89897b074a0c7acd1fd585a3782f378ae5c59c729a3",
+      "7a7880a1ec599bc4f40f6fbf05e3b8ec503c14e7a1e34300c7f5783676d64020",
+      "6260d36e938e37895642317ca1470ecadb1949a6e1757a7047e60599c1367301",
+      "16def034c0eb902828d15cc2fa7fb4dac711ddf76597d078107b906d905439de",
+      "4917b0f013472f154d49747ba12b43b8aef8bb6b18a0926c8147e1d7f022260e",
+      "22212db007d7d1c063917c29ff49d92fa6eb7cb24166bffc6a860cbc7a2d7292",
+      "8d991b4da7d1ab0906cff09977df132d6572a2ec200aa821a89ffd42d8910821",
+      "d0a6a16be2a9d37aa943fa35ea85700e4019fba93b3a84bd44e526cddd7d4d6f",
+      "d6febaa8bd5103154d96dc5edc71075083c71f04f65780a53bfeb0b0cc9d7e3a",
+      "c3b8d0596397a497d7647effb1752629770b76dc1cbf5a23d8c59bbf29f9dd4d",
+      "3f2ce96c9fcce1d9574fba700940fc4b91c1137e59c225e37a435e70817b6a0c",
+      "42168a7fa5cef70283664fcc7dc05e482b8f44dab570e3a142a701077708cb16",
+      "24ad16d592603bad9576a93a98b2bf91ff7d400c4e635cc29dfc1c18c1c9978d",
+      "f8acf04d63d8679ba5d335f73677170c7ba5fc4dbde674fa748f681789aa200e",
+      "c9b4de602a0d47235cebab2d59dc9f5fe68ffef8d664cfba60f581d7ab8e9798",
+      "140b18bac9bacd4facc63e6bb13296fa45ee063cc590b52243a2860bf89d9bb8"
+    ],
+    "files": {
+      "manifest.json": {
+        "offset": 43,
+        "size": 236,
+        "compressed": 154,
+        "method": 8
+      },
+      "fp_index.bin": {
+        "offset": 239,
+        "size": 730828500,
+        "compressed": 699634672,
+        "method": 8
+      },
+      "subtitles.sqlite": {
+        "offset": 699634957,
+        "size": 233398272,
+        "compressed": 79328427,
+        "method": 8
+      },
+      "dct.entries.bin": {
+        "offset": 778963429,
+        "size": 13539636,
+        "compressed": 5564812,
+        "method": 8
+      },
+      "dct.packets.bin": {
+        "offset": 784528286,
+        "size": 1201225776,
+        "compressed": 1201225776,
+        "method": 0
+      },
+      "spectral.entries.bin": {
+        "offset": 1985754112,
+        "size": 924972,
+        "compressed": 480586,
+        "method": 8
+      },
+      "spectral.packets.bin": {
+        "offset": 1986234748,
+        "size": 25242768,
+        "compressed": 25242768,
+        "method": 0
+      }
+    },
+    "expanded": 2205160160
+  }
+}

@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#15111d">
+  <title>罪城字幕</title>
+  <link rel="stylesheet" href="subtitles.css">
+  
+  <link rel="manifest" href="manifest.webmanifest" crossorigin="use-credentials">
+  <link rel="icon" href="icon.png">
+  <link rel="apple-touch-icon" href="icon.png">
+  <script>
+    // Embedded in the online HTML so a previous cached app.js can also upgrade.
+document.addEventListener('DOMContentLoaded', () => {
+  const sw = navigator.serviceWorker;
+  const button = document.getElementById('update-check');
+  if (!sw || !button) return;
+  const status = document.getElementById('update-status');
+  const build = window.ViceSubtitles?.build;
+  button.hidden = false;
+  document.getElementById('web-version').textContent = '网页版本 ' + (build?.slice(0, 6) || '旧版');
+
+  let pending = false, manual = false, checking = false, reloading = false;
+  const idle = new MutationObserver(applyUpdate);
+  function applyUpdate() {
+    if (!pending || document.hidden || reloading) return;
+    const busy = document.getElementById('home').hidden || packState?.active;
+    const dialog = document.querySelector('dialog[open]');
+    if (busy || (dialog && !(manual && dialog.id === 'settings'))) {
+      status.textContent = packState?.active ? '下载完成后更新' : '返回首页后更新';
+      idle.observe(document.body, {subtree:true, attributes:true, attributeFilter:['hidden','open','disabled']});
+      return;
+    }
+    reloading = true;
+    idle.disconnect();
+    location.reload();
+  }
+  function readVersion() {
+    sw.controller?.postMessage('version');
+  }
+  sw.addEventListener('message', event => {
+    if (event.source !== sw.controller || !event.data?.version) return;
+    if (event.data.version !== build) {
+      pending = true;
+      applyUpdate();
+    } else if (manual && !checking) {
+      status.textContent = '已是最新版本';
+      manual = false;
+    }
+  });
+  sw.addEventListener('controllerchange', readVersion);
+
+  async function check(clicked = false) {
+    if (clicked) manual = true;
+    if (pending) return applyUpdate();
+    if (checking) return;
+    if (!navigator.onLine) {
+      status.textContent = '联网后再试';
+      manual = false;
+      return;
+    }
+    checking = true;
+    button.disabled = true;
+    status.textContent = '正在检查…';
+    try {
+      let reg = await sw.getRegistration();
+      if (!reg) reg = await sw.register('sw.js',{updateViaCache:'none'});
+      else if (!reg.installing && !reg.waiting) await reg.update();
+      const worker = reg.installing || reg.waiting;
+      if (worker) {
+        status.textContent = '正在更新…';
+        await new Promise((resolve,reject) => {
+          worker.addEventListener('statechange', () => {
+            if (worker.state === 'activated') resolve();
+            if (worker.state === 'redundant') reject();
+          });
+        });
+      }
+      if (!pending) {
+        status.textContent = manual ? '正在确认…' : '检查更新';
+        readVersion();
+        if (manual) setTimeout(() => {
+          if (manual && !pending && !checking) {
+            status.textContent = '检查失败，重试';
+            manual = false;
+          }
+        }, 5000);
+      }
+    } catch {
+      manual = false;
+      status.textContent = '检查失败，重试';
+    } finally {
+      button.disabled = false;
+      checking = false;
+    }
+  }
+  button.addEventListener('click', () => check(true));
+  document.getElementById('settings').addEventListener('close', () => {
+    manual = false;
+    if (!checking && !pending) status.textContent = '检查更新';
+  });
+  function resume() {
+    if (document.hidden) return;
+    readVersion();
+    check();
+  }
+  window.addEventListener('online', resume);
+  window.addEventListener('pageshow', event => { if (event.persisted) resume(); });
+  document.addEventListener('visibilitychange', resume);
+  readVersion();
+  if (sw.controller) check();
+});
+
+  </script>
+  <script src="app.js" defer></script>
+  <script src="subtitles.js"  defer></script>
+</head>
+<body>
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="icon-brand" viewBox="0 0 24 24"><path d="M3 9h2l2.5-5L11 20l3.5-12 2 4H21"/></symbol>
+    <symbol id="icon-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11v1a7 7 0 0 0 14 0v-1M12 19v3m-3 0h6"/></symbol>
+    <symbol id="icon-play" viewBox="0 0 24 24"><path d="M8 5.5 19 12 8 18.5z" fill="currentColor" stroke-linejoin="round"/></symbol>
+    <symbol id="icon-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v2q0 2 2 2h12q2 0 2-2v-2"/></symbol>
+    <symbol id="icon-pause" viewBox="0 0 24 24"><path d="M9 6v12m6-12v12" stroke-width="2.6"/></symbol>
+    <symbol id="icon-replay" viewBox="0 0 24 24"><path d="M5 5v5h5M5.5 10a7 7 0 1 1 1 7.7"/></symbol>
+    <symbol id="icon-settings" viewBox="0 0 24 24"><path d="M4 7h4m4 0h8M4 17h10m4 0h2"/><circle cx="10" cy="7" r="2"/><circle cx="16" cy="17" r="2"/></symbol>
+    <symbol id="icon-history" viewBox="0 0 24 24"><path d="M5 6h14M5 12h14M5 18h9"/></symbol>
+    <symbol id="icon-back" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+    <symbol id="icon-next" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  </svg>
+
+  <main class="home" id="home">
+    <div class="home-scene" aria-hidden="true"></div>
+    <header class="home-header">
+      <span class="brand-mark" aria-hidden="true"><svg><use href="#icon-brand"/></svg></span>
+      <button class="icon-button glass" type="button" data-settings aria-label="字幕设置"><svg aria-hidden="true"><use href="#icon-settings"/></svg></button>
+    </header>
+
+    <div class="home-content">
+      <div class="home-intro">
+        <h1>罪城<span>字幕</span></h1>
+        <p>把手机放在电视旁，接收游戏外放。</p>
+      </div>
+
+      <div class="home-actions glass">
+        <button class="start-button" id="start-listening" type="button">
+          <svg aria-hidden="true"><use href="#icon-mic"/></svg>
+          开始收音
+        </button>
+        <button class="action-row" id="start-demo" type="button">
+          <span class="action-icon"><svg aria-hidden="true"><use href="#icon-play"/></svg></span>
+          <span>预览字幕</span>
+          <svg class="action-arrow" aria-hidden="true"><use href="#icon-next"/></svg>
+        </button>
+        <button class="action-row" id="manage-packs" type="button" hidden>
+          <span class="action-icon"><svg aria-hidden="true"><use href="#icon-download"/></svg></span>
+          <span>离线字幕库</span>
+          <span id="pack-summary"></span>
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <main class="reader" id="reader" aria-label="字幕副屏" data-mode="demo" hidden>
+    <header class="reader-top">
+      <button class="icon-button back-button" id="back-home" type="button" aria-label="返回首页"><svg aria-hidden="true"><use href="#icon-back"/></svg></button>
+      <span class="reader-status" id="reader-status" role="status" data-tone="pink">字幕示例</span>
+      <button class="glass" id="scope-button" type="button" aria-haspopup="dialog" aria-controls="scopes" hidden>
+        <span>全部来源</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+    </header>
+
+    <div class="reader-body">
+      <section class="reader-stage" id="reader-stage" aria-label="当前字幕">
+        <div class="now">
+          <div class="host-caption" id="host-caption" hidden>
+            <p><span>电台</span><b id="host-primary"></b></p>
+            <p id="host-secondary" lang="en"></p>
+          </div>
+          <p class="source-label" id="source-label" hidden></p>
+          <div class="caption" id="caption" hidden>
+            <p class="caption-primary" id="caption-primary"></p>
+            <p class="caption-secondary" id="caption-secondary" lang="en"></p>
+          </div>
+          <div class="standby" id="standby">
+            <h2 id="standby-title"></h2>
+            <p id="standby-note"></p>
+            <button class="secondary-button" id="retry-mic" type="button" hidden>重试收音</button>
+          </div>
+          <div class="input-meter" id="input-meter" hidden>
+            <meter id="mic-level" min="0" max="1" value="0" aria-label="输入音量"></meter>
+          </div>
+        </div>
+      </section>
+
+      <aside class="history" id="history" aria-label="字幕记录" hidden>
+        <div class="history-heading">
+          <h2>字幕记录</h2>
+          <button class="icon-button" id="close-history" type="button" aria-label="关闭字幕记录"><svg aria-hidden="true"><use href="#icon-close"/></svg></button>
+        </div>
+        <p class="history-empty" id="history-empty">出现的字幕会显示在这里。</p>
+        <ol class="history-list" id="history-list"></ol>
+      </aside>
+    </div>
+
+    <footer class="reader-controls" id="reader-controls">
+      <button class="reader-action" id="sample-toggle" type="button" aria-label="播放示例">
+        <svg aria-hidden="true"><use id="playback-icon" href="#icon-play"/></svg><span id="playback-label">播放</span>
+      </button>
+      <button class="reader-action" id="open-history" type="button" aria-controls="history" aria-expanded="false">
+        <svg aria-hidden="true"><use href="#icon-history"/></svg><span>记录</span>
+      </button>
+      <button class="reader-action" type="button" data-settings>
+        <svg aria-hidden="true"><use href="#icon-settings"/></svg><span>设置</span>
+      </button>
+    </footer>
+  </main>
+
+  <dialog class="settings" id="scopes" aria-labelledby="scope-title">
+    <div class="settings-heading">
+      <h2 id="scope-title">识别来源 · 多选</h2>
+      <button id="scope-done" type="button">完成</button>
+    </div>
+    <button value="all">全部来源</button>
+    <button value="police" data-short="警台">警用电台</button>
+    <button value="npc" data-short="NPC">NPC 对话</button>
+    <button value="radio" data-short="电台">电台节目</button>
+    <button value="music" data-short="歌词">歌曲歌词</button>
+  </dialog>
+  <dialog class="settings" id="packs" aria-labelledby="packs-title">
+    <div class="settings-heading">
+      <h2 id="packs-title">离线字幕库</h2>
+      <form method="dialog"><button class="icon-button" aria-label="关闭字幕库"><svg aria-hidden="true"><use href="#icon-close"/></svg></button></form>
+    </div>
+    <p class="pack-note" id="pack-note">首次收音请先下载基础库。</p>
+    <section class="pack" id="pack-base">
+      <div><h3>基础字幕库</h3><p>电台节目、歌词、NPC 对话</p></div>
+      <button type="button" data-pack="base">下载</button>
+      <progress max="1" value="0" hidden></progress>
+      <small>148 MB</small>
+    </section>
+    <section class="pack" id="pack-police">
+      <div><h3>警用电台</h3><p>游戏内警用无线电播报</p></div>
+      <button type="button" data-pack="police">下载</button>
+      <progress max="1" value="0" hidden></progress>
+      <small>2.01 GB · 可选</small>
+    </section>
+    <p id="transfer-error" role="alert" hidden></p>
+    <details class="mirror">
+      <summary>下载源</summary>
+      <label for="mirror-url">HTTPS 分片目录 · 留空使用本站</label>
+      <input type="url" id="mirror-url" placeholder="https://" autocomplete="off" autocapitalize="none" spellcheck="false">
+    </details>
+    <button class="start-button" type="button" id="packs-start" hidden>开始收音</button>
+  </dialog>
+  <dialog class="settings" id="settings" aria-labelledby="settings-title">
+    <div class="settings-heading">
+      <h2 id="settings-title">字幕设置</h2>
+      <form method="dialog"><button class="icon-button" type="submit" aria-label="关闭设置"><svg aria-hidden="true"><use href="#icon-close"/></svg></button></form>
+    </div>
+    <label class="max-setting" hidden>
+      <span>MAX 模式<small id="max-note">更频繁地核对声音，耗电较高</small></span>
+      <input type="checkbox" role="switch" id="max-mode" aria-label="MAX 模式" aria-describedby="max-note" checked>
+    </label>
+    <fieldset>
+      <legend>字幕语言</legend>
+      <div class="language-options">
+        <label><input type="radio" name="caption-language" value="bilingual" checked><span>中英双语</span></label>
+        <label><input type="radio" name="caption-language" value="zh"><span>仅中文</span></label>
+      </div>
+    </fieldset>
+    <div class="size-setting">
+      <label for="caption-size">字幕字号</label>
+      <output id="size-value" for="caption-size">100%</output>
+      <input id="caption-size" type="range" min="70" max="180" value="100" step="5">
+    </div>
+    <fieldset>
+      <legend>字幕背景</legend>
+      <div class="scene-options">
+        <label><input type="radio" name="caption-scene" value="city" checked><span data-scene="city">夜景</span></label>
+        <label><input type="radio" name="caption-scene" value="keys"><span data-scene="keys">群岛</span></label>
+        <label><input type="radio" name="caption-scene" value="beach"><span data-scene="beach">海滩</span></label>
+        <label><input type="radio" name="caption-scene" value="black"><span data-scene="black">纯黑</span></label>
+      </div>
+    </fieldset>
+    <div class="size-setting">
+      <label for="scene-opacity">背景不透明度</label>
+      <output id="opacity-value" for="scene-opacity">25%</output>
+      <input id="scene-opacity" type="range" min="0" max="100" value="25" step="5">
+    </div>
+    <p class="size-preview" id="size-preview" aria-hidden="true">港湾电台，晚上好。<small lang="en">Good evening from Harbor Radio.</small></p>
+    <button class="update-check" id="update-check" type="button" hidden>
+      <span id="web-version"></span><strong id="update-status" aria-live="polite">检查更新</strong>
+    </button>
+  </dialog>
+  <audio id="sample-audio" src="sample-audio/harbor.wav" preload="none" hidden></audio>
+</body>
+</html>
